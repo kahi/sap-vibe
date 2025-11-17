@@ -1,0 +1,128 @@
+{
+  "_version": "1.58.0",
+  "sap.app": {
+    "id": "sap.ui.demo.template",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "sap.ui.template.quickstart",
+      "version": "1.0.0"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.60.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.layout": {},
+        "sap.f": {},
+        "sap.uxap": {},
+        "sap.ui.table": {},
+        "sap.ui.mdc": {}
+      }
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "sap.ui.demo.template.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "rootView": {
+      "viewName": "sap.ui.demo.template.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "sap.ui.demo.template",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "objectPage",
+          "pattern": "floorplans/objectPage",
+          "target": ["objectPage"]
+        },
+        {
+          "name": "analyticalListPage",
+          "pattern": "floorplans/analyticalListPage",
+          "target": ["analyticalListPage"]
+        },
+        {
+          "name": "listReport",
+          "pattern": "floorplans/listReport",
+          "target": ["listReport"]
+        },
+        {
+          "name": "exampleProject",
+          "pattern": "projects/exampleProject",
+          "target": ["exampleProject"]
+        }
+      ],
+      "targets": {
+        "objectPage": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "ObjectPage",
+          "viewName": "floorplans.objectPage.ObjectPage"
+        },
+        "analyticalListPage": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "AnalyticalListPage",
+          "viewName": "floorplans.analyticalListPage.AnalyticalListPage"
+        },
+        "listReport": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "ListReport",
+          "viewName": "floorplans.listReport.ListReport"
+        },
+        "exampleProject": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "ExampleProject",
+          "viewName": "projects.exampleProject.ExampleProject"
+        }
+      }
+    }
+  }
+}

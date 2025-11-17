@@ -1,0 +1,316 @@
+<mvc:View
+  controllerName="sap.ui.demo.template.floorplans.objectPage.ObjectPage"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:uxap="sap.uxap"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  displayBlock="true">
+  
+  <uxap:ObjectPageLayout
+    id="objectPageLayout"
+    showTitleInHeaderContent="true"
+    upperCaseAnchorBar="false"
+    enableLazyLoading="false"
+    useIconTabBar="true">
+    
+    <!-- Header Title -->
+    <uxap:headerTitle>
+      <uxap:ObjectPageDynamicHeaderTitle>
+        <uxap:expandedHeading>
+          <Title text="{data>/employee/name}" wrapping="true"/>
+        </uxap:expandedHeading>
+        
+        <uxap:snappedHeading>
+          <FlexBox fitContainer="true" alignItems="Center">
+            <Avatar 
+              src="{data>/employee/photo}" 
+              displaySize="S" 
+              displayShape="Circle"
+              class="sapUiTinyMarginEnd"/>
+            <Title text="{data>/employee/name}" wrapping="true"/>
+          </FlexBox>
+        </uxap:snappedHeading>
+        
+        <uxap:expandedContent>
+          <Text text="{data>/employee/title}"/>
+        </uxap:expandedContent>
+        
+        <uxap:snappedContent>
+          <Text text="{data>/employee/title}"/>
+        </uxap:snappedContent>
+        
+        <uxap:actions>
+          <Button text="{i18n>editButton}" type="Emphasized" press="onEdit"/>
+          <Button text="{i18n>deleteButton}" press="onDelete"/>
+          <Button icon="sap-icon://action" type="Transparent" press="onShare"/>
+        </uxap:actions>
+      </uxap:ObjectPageDynamicHeaderTitle>
+    </uxap:headerTitle>
+    
+    <!-- Header Content (Facets) -->
+    <uxap:headerContent>
+      <layout:VerticalLayout>
+        <Label text="{i18n>employeeId}"/>
+        <Text text="{data>/employee/id}"/>
+      </layout:VerticalLayout>
+      
+      <layout:VerticalLayout>
+        <Label text="{i18n>department}"/>
+        <Text text="{data>/employee/department}"/>
+      </layout:VerticalLayout>
+      
+      <layout:VerticalLayout>
+        <Label text="{i18n>email}"/>
+        <Link text="{data>/employee/email}" href="mailto:{data>/employee/email}"/>
+      </layout:VerticalLayout>
+      
+      <layout:VerticalLayout>
+        <Label text="{i18n>phone}"/>
+        <Text text="{data>/employee/phone}"/>
+      </layout:VerticalLayout>
+      
+      <layout:VerticalLayout>
+        <Label text="{i18n>hireDate}"/>
+        <Text text="{data>/employee/hireDate}"/>
+      </layout:VerticalLayout>
+    </uxap:headerContent>
+    
+    <!-- Sections -->
+    <uxap:sections>
+      
+      <!-- Personal Information Section -->
+      <uxap:ObjectPageSection
+        id="personalInfoSection"
+        title="{i18n>personalInformation}"
+        titleUppercase="false">
+        
+        <uxap:subSections>
+          <uxap:ObjectPageSubSection title="{i18n>basicInfo}" titleUppercase="false">
+            <uxap:blocks>
+              <form:SimpleForm
+                editable="false"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="0"
+                emptySpanL="0"
+                emptySpanM="0"
+                emptySpanS="0"
+                columnsXL="2"
+                columnsL="2"
+                columnsM="1"
+                singleContainerFullSize="false">
+                
+                <form:content>
+                  <Label text="{i18n>firstName}"/>
+                  <Text text="{data>/employee/firstName}"/>
+                  
+                  <Label text="{i18n>lastName}"/>
+                  <Text text="{data>/employee/lastName}"/>
+                  
+                  <Label text="{i18n>dateOfBirth}"/>
+                  <Text text="{data>/employee/dateOfBirth}"/>
+                  
+                  <Label text="{i18n>nationality}"/>
+                  <Text text="{data>/employee/nationality}"/>
+                  
+                  <Label text="{i18n>maritalStatus}"/>
+                  <Text text="{data>/employee/maritalStatus}"/>
+                  
+                  <Label text="{i18n>gender}"/>
+                  <Text text="{data>/employee/gender}"/>
+                </form:content>
+              </form:SimpleForm>
+            </uxap:blocks>
+          </uxap:ObjectPageSubSection>
+          
+          <uxap:ObjectPageSubSection title="{i18n>contactInfo}" titleUppercase="false">
+            <uxap:blocks>
+              <form:SimpleForm
+                editable="false"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="0"
+                emptySpanL="0"
+                emptySpanM="0"
+                emptySpanS="0"
+                columnsXL="2"
+                columnsL="2"
+                columnsM="1"
+                singleContainerFullSize="false">
+                
+                <form:content>
+                  <Label text="{i18n>address}"/>
+                  <Text text="{data>/employee/address/street}"/>
+                  
+                  <Label text="{i18n>city}"/>
+                  <Text text="{data>/employee/address/city}"/>
+                  
+                  <Label text="{i18n>postalCode}"/>
+                  <Text text="{data>/employee/address/postalCode}"/>
+                  
+                  <Label text="{i18n>country}"/>
+                  <Text text="{data>/employee/address/country}"/>
+                  
+                  <Label text="{i18n>emergencyContact}"/>
+                  <Text text="{data>/employee/emergencyContact}"/>
+                  
+                  <Label text="{i18n>emergencyPhone}"/>
+                  <Text text="{data>/employee/emergencyPhone}"/>
+                </form:content>
+              </form:SimpleForm>
+            </uxap:blocks>
+          </uxap:ObjectPageSubSection>
+        </uxap:subSections>
+      </uxap:ObjectPageSection>
+      
+      <!-- Employment Details Section -->
+      <uxap:ObjectPageSection
+        id="employmentSection"
+        title="{i18n>employmentDetails}"
+        titleUppercase="false">
+        
+        <uxap:subSections>
+          <uxap:ObjectPageSubSection title="{i18n>position}" titleUppercase="false">
+            <uxap:blocks>
+              <form:SimpleForm
+                editable="false"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="0"
+                emptySpanL="0"
+                emptySpanM="0"
+                emptySpanS="0"
+                columnsXL="2"
+                columnsL="2"
+                columnsM="1"
+                singleContainerFullSize="false">
+                
+                <form:content>
+                  <Label text="{i18n>jobTitle}"/>
+                  <Text text="{data>/employee/jobTitle}"/>
+                  
+                  <Label text="{i18n>department}"/>
+                  <Text text="{data>/employee/department}"/>
+                  
+                  <Label text="{i18n>manager}"/>
+                  <Link text="{data>/employee/manager}" press="onManagerPress"/>
+                  
+                  <Label text="{i18n>employmentType}"/>
+                  <Text text="{data>/employee/employmentType}"/>
+                  
+                  <Label text="{i18n>workLocation}"/>
+                  <Text text="{data>/employee/workLocation}"/>
+                  
+                  <Label text="{i18n>salary}"/>
+                  <ObjectNumber
+                    number="{data>/employee/salary}"
+                    unit="{data>/employee/salaryCurrency}"
+                    emphasized="false"/>
+                </form:content>
+              </form:SimpleForm>
+            </uxap:blocks>
+          </uxap:ObjectPageSubSection>
+        </uxap:subSections>
+      </uxap:ObjectPageSection>
+      
+      <!-- Performance Section -->
+      <uxap:ObjectPageSection
+        id="performanceSection"
+        title="{i18n>performance}"
+        titleUppercase="false">
+        
+        <uxap:subSections>
+          <uxap:ObjectPageSubSection title="{i18n>reviews}" titleUppercase="false">
+            <uxap:blocks>
+              <Table
+                id="reviewsTable"
+                items="{data>/employee/performanceReviews}"
+                growing="true"
+                growingThreshold="5">
+                
+                <columns>
+                  <Column>
+                    <Text text="{i18n>reviewDate}"/>
+                  </Column>
+                  <Column>
+                    <Text text="{i18n>reviewPeriod}"/>
+                  </Column>
+                  <Column hAlign="Center">
+                    <Text text="{i18n>rating}"/>
+                  </Column>
+                  <Column>
+                    <Text text="{i18n>reviewer}"/>
+                  </Column>
+                  <Column>
+                    <Text text="{i18n>comments}"/>
+                  </Column>
+                </columns>
+                
+                <items>
+                  <ColumnListItem>
+                    <cells>
+                      <Text text="{data>reviewDate}"/>
+                      <Text text="{data>reviewPeriod}"/>
+                      <ObjectStatus
+                        text="{data>rating}"
+                        state="{
+                          path: 'data>rating',
+                          formatter: '.formatRatingState'
+                        }"/>
+                      <Text text="{data>reviewer}"/>
+                      <Text text="{data>comments}"/>
+                    </cells>
+                  </ColumnListItem>
+                </items>
+              </Table>
+            </uxap:blocks>
+          </uxap:ObjectPageSubSection>
+        </uxap:subSections>
+      </uxap:ObjectPageSection>
+      
+      <!-- Documents Section -->
+      <uxap:ObjectPageSection
+        id="documentsSection"
+        title="{i18n>documents}"
+        titleUppercase="false">
+        
+        <uxap:subSections>
+          <uxap:ObjectPageSubSection title="{i18n>attachedDocuments}" titleUppercase="false">
+            <uxap:blocks>
+              <List
+                id="documentsList"
+                items="{data>/employee/documents}"
+                mode="None">
+                
+                <StandardListItem
+                  title="{data>name}"
+                  description="{data>description}"
+                  info="{data>uploadDate}"
+                  type="Active"
+                  icon="sap-icon://document"
+                  press="onDocumentPress"/>
+              </List>
+            </uxap:blocks>
+          </uxap:ObjectPageSubSection>
+        </uxap:subSections>
+      </uxap:ObjectPageSection>
+      
+    </uxap:sections>
+    
+  </uxap:ObjectPageLayout>
+  
+</mvc:View>
+

@@ -1,0 +1,81 @@
+<mvc:View
+  controllerName="sap.ui.demo.template.floorplans.listReport.ListReport"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:m="sap.m"
+  xmlns:f="sap.f"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:mdc="sap.ui.mdc"
+  displayBlock="true"
+  height="100%">
+  
+  <FlexBox direction="Column" height="100%" fitContainer="true">
+    <f:ShellBar
+      title="{i18n>listReportTitle}"
+      secondTitle="{i18n>listReportDescription}"
+      homeIconPressed="onNavBack"
+      showCopilot="true"
+      showSearch="true"
+      showNotifications="true"
+      notificationsNumber="2">
+      <f:menu>
+        <m:Menu>
+          <m:MenuItem text="{i18n>refresh}" icon="sap-icon://refresh" press="onRefresh"/>
+          <m:MenuItem text="{i18n>settings}" icon="sap-icon://action-settings" press="onSettings"/>
+        </m:Menu>
+      </f:menu>
+      <f:profile>
+        <m:Avatar initials="LR"/>
+      </f:profile>
+    </f:ShellBar>
+    
+    <f:DynamicPage id="dynamicPage">
+      <f:header>
+        <f:DynamicPageHeader pinnable="true">
+          <mdc:FilterBar
+            id="filterBar"
+            delegate='\{"name": "sap/ui/demo/template/floorplans/listReport/delegate/JSONFilterBarDelegate", "payload": \{\}\}'
+            p13nMode="Item,Value"
+            liveMode="false"
+            showGoButton="true"
+            search="onFilterSearch">
+            <mdc:filterItems>
+              <!-- Name - String -->
+              <mdc:FilterField
+                label="{i18n>name}"
+                propertyKey="name"
+                dataType="sap.ui.model.type.String"
+                conditions="{$filters>/conditions/name}"
+                maxConditions="1"
+                delegate='\{"name": "sap/ui/mdc/field/FieldBaseDelegate"\}'>
+              </mdc:FilterField>
+              
+              <!-- Description - String -->
+              <mdc:FilterField
+                label="{i18n>description}"
+                propertyKey="description"
+                dataType="sap.ui.model.type.String"
+                conditions="{$filters>/conditions/description}"
+                maxConditions="1"
+                delegate='\{"name": "sap/ui/mdc/field/FieldBaseDelegate"\}'>
+              </mdc:FilterField>
+            </mdc:filterItems>
+          </mdc:FilterBar>
+        </f:DynamicPageHeader>
+      </f:header>
+      
+      <f:content>
+        <VBox class="sapUiSmallMargin">
+          <Text text="Content area - Scroll down to see the pin button in the header." class="sapUiMediumMargin"/>
+          <!-- Add enough content to enable scrolling -->
+          <VBox height="2000px" class="sapUiMediumMarginTop">
+            <Text text="This tall content area enables scrolling. When you scroll, the pin button will appear in the DynamicPageHeader title area." class="sapUiMediumMargin"/>
+          </VBox>
+        </VBox>
+      </f:content>
+    </f:DynamicPage>
+  </FlexBox>
+  
+</mvc:View>
+

@@ -1,0 +1,48 @@
+<mvc:View
+  controllerName="sap.ui.demo.template.projects.exampleProject.ExampleProject"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  displayBlock="true">
+  
+  <Page
+    id="exampleProjectPage"
+    title="Example Project"
+    showNavButton="true"
+    navButtonPress="onNavBack">
+    
+    <content>
+      <VBox class="sapUiMediumMargin">
+        <Title text="Welcome to Example Project" level="H2" class="sapUiMediumMarginBottom"/>
+        <Text text="This is a new project prototype. You can customize this view and controller to build your specific functionality." class="sapUiMediumMarginBottom"/>
+        
+        <Panel headerText="Project Information" class="sapUiMediumMarginTop">
+          <content>
+            <layout:VerticalLayout class="sapUiMediumMargin">
+              <Label text="Project Name:" labelFor="projectName"/>
+              <Text id="projectName" text="Example Project"/>
+              
+              <Label text="Status:" labelFor="projectStatus" class="sapUiSmallMarginTop"/>
+              <ObjectStatus 
+                id="projectStatus"
+                text="Active"
+                state="Success"/>
+              
+              <Label text="Description:" labelFor="projectDescription" class="sapUiSmallMarginTop"/>
+              <Text id="projectDescription" text="A new SAPUI5 project prototype ready for customization."/>
+            </layout:VerticalLayout>
+          </content>
+        </Panel>
+        
+        <Button
+          text="Action Button"
+          type="Emphasized"
+          press="onActionPress"
+          class="sapUiMediumMarginTop"/>
+      </VBox>
+    </content>
+    
+  </Page>
+  
+</mvc:View>
+

@@ -1,0 +1,16 @@
+---
+alwaysApply: true
+---
+
+# Always Verify Work in Browser
+
+* **CRITICAL**: After creating or modifying any UI components, views, controllers, or routing configuration, ALWAYS verify the changes work in a browser before considering the task complete.
+* When browser tools are available, use them to navigate to the page and verify it loads correctly.
+* If browser tools are not available, ensure the development server is running and open the page manually, then check for:
+  - Page loads without errors
+  - UI elements render correctly
+  - Navigation works as expected
+  - No console errors
+  - Interactive elements function properly
+* Never assume code works just because it has no syntax errors - always test it in the actual runtime environment.
+* If verification fails, investigate and fix issues immediately rather than assuming they will resolve themselves.

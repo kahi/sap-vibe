@@ -1,0 +1,17 @@
+{
+  "name": "sapui5-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable SAPUI5 CDN-based template with routing, i18n, list, dialog",
+  "scripts": {
+    "dev": "http-server -c-1 -p 8080 webapp | cat",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "dependencies": {
+    "@handsontable/react-wrapper": "^16.1.1",
+    "handsontable": "^16.1.1"
+  }
+}

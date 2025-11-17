@@ -1,0 +1,300 @@
+<mvc:View
+  controllerName="sap.ui.demo.template.floorplans.analyticalListPage.AnalyticalListPage"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  displayBlock="true"
+  height="100%">
+  
+  <Page
+    id="analyticalListPage"
+    title="{i18n>alpTitle}"
+    showNavButton="false"
+    class="sapUiResponsiveContentPadding">
+    
+    <headerContent>
+      <Button icon="sap-icon://refresh" press="onRefresh" tooltip="{i18n>refresh}"/>
+      <Button icon="sap-icon://action-settings" press="onSettings" tooltip="{i18n>settings}"/>
+    </headerContent>
+    
+    <content>
+      <VBox class="sapUiSmallMargin">
+        
+        <!-- Filter Bar -->
+        <Panel
+          headerText="{i18n>filters}"
+          expandable="true"
+          expanded="true"
+          class="sapUiNoContentPadding">
+          <content>
+            <Toolbar class="sapUiTinyMargin">
+              <Title text="{i18n>filterBy}" level="H3"/>
+              <ToolbarSpacer/>
+              <Button text="{i18n>go}" type="Emphasized" press="onFilterGo"/>
+              <Button text="{i18n>clear}" press="onFilterClear"/>
+            </Toolbar>
+            
+            <layout:Grid
+              defaultSpan="L3 M6 S12"
+              hSpacing="1"
+              vSpacing="1"
+              class="sapUiSmallMargin">
+              <layout:content>
+                <VBox>
+                  <Label text="{i18n>region}"/>
+                  <Select
+                    id="regionFilter"
+                    selectedKey=""
+                    items="{alp>/filters/regions}">
+                    <core:Item key="{alp>key}" text="{alp>text}"/>
+                  </Select>
+                </VBox>
+                
+                <VBox>
+                  <Label text="{i18n>status}"/>
+                  <Select
+                    id="statusFilter"
+                    selectedKey=""
+                    items="{alp>/filters/statuses}">
+                    <core:Item key="{alp>key}" text="{alp>text}"/>
+                  </Select>
+                </VBox>
+                
+                <VBox>
+                  <Label text="{i18n>dateRange}"/>
+                  <DateRangeSelection
+                    id="dateRangeFilter"
+                    placeholder="{i18n>selectDateRange}"/>
+                </VBox>
+              </layout:content>
+            </layout:Grid>
+          </content>
+        </Panel>
+        
+        <!-- KPI Cards -->
+        <Toolbar class="sapUiTinyMarginTop">
+          <Title text="{i18n>keyMetrics}" level="H2"/>
+        </Toolbar>
+        
+        <layout:Grid
+          defaultSpan="L3 M6 S12"
+          hSpacing="1"
+          vSpacing="1"
+          class="sapUiSmallMarginBottom">
+          
+          <!-- Total Revenue Card -->
+          <layout:content>
+            <GenericTile
+              class="sapUiTinyMargin"
+              header="{i18n>totalRevenue}"
+              press="onKPIPress">
+              <TileContent>
+                <NumericContent
+                  value="{alp>/kpis/totalRevenue}"
+                  scale="{alp>/kpis/currency}"
+                  valueColor="Good"
+                  indicator="{alp>/kpis/revenueIndicator}"
+                  withMargin="false"/>
+              </TileContent>
+            </GenericTile>
+          </layout:content>
+          
+          <!-- Active Orders Card -->
+          <layout:content>
+            <GenericTile
+              class="sapUiTinyMargin"
+              header="{i18n>activeOrders}"
+              press="onKPIPress">
+              <TileContent>
+                <NumericContent
+                  value="{alp>/kpis/activeOrders}"
+                  valueColor="Critical"
+                  indicator="{alp>/kpis/ordersIndicator}"
+                  withMargin="false"/>
+              </TileContent>
+            </GenericTile>
+          </layout:content>
+          
+          <!-- Avg Order Value Card -->
+          <layout:content>
+            <GenericTile
+              class="sapUiTinyMargin"
+              header="{i18n>avgOrderValue}"
+              press="onKPIPress">
+              <TileContent>
+                <NumericContent
+                  value="{alp>/kpis/avgOrderValue}"
+                  scale="{alp>/kpis/currency}"
+                  valueColor="Good"
+                  indicator="None"
+                  withMargin="false"/>
+              </TileContent>
+            </GenericTile>
+          </layout:content>
+          
+          <!-- Customer Satisfaction Card -->
+          <layout:content>
+            <GenericTile
+              class="sapUiTinyMargin"
+              header="{i18n>customerSatisfaction}"
+              press="onKPIPress">
+              <TileContent>
+                <NumericContent
+                  value="{alp>/kpis/customerSatisfaction}"
+                  scale="%"
+                  valueColor="Good"
+                  indicator="Up"
+                  withMargin="false"/>
+              </TileContent>
+            </GenericTile>
+          </layout:content>
+        </layout:Grid>
+        
+        <!-- Charts Section using simple visuals -->
+        <Toolbar class="sapUiTinyMarginTop">
+          <Title text="{i18n>analytics}" level="H2"/>
+        </Toolbar>
+        
+        <layout:Grid
+          defaultSpan="L6 M12 S12"
+          hSpacing="1"
+          vSpacing="1"
+          class="sapUiSmallMarginBottom">
+          
+          <!-- Revenue by Region Chart -->
+          <layout:content>
+            <Panel headerText="{i18n>revenueByRegion}" height="300px">
+              <VBox class="sapUiSmallMargin">
+                <VBox items="{alp>/charts/revenueByRegion}" class="sapUiTinyMarginTop">
+                  <HBox alignItems="Center" class="sapUiTinyMarginTop" width="100%">
+                    <Text text="{alp>region}" width="100px"/>
+                    <ProgressIndicator
+                      percentValue="{alp>percentage}"
+                      displayValue="{alp>revenue}M€"
+                      state="Success"
+                      width="70%"
+                      class="sapUiSmallMarginBegin"/>
+                  </HBox>
+                </VBox>
+              </VBox>
+            </Panel>
+          </layout:content>
+          
+          <!-- Orders Trend Chart -->
+          <layout:content>
+            <Panel headerText="{i18n>ordersTrend}" height="300px">
+              <VBox class="sapUiSmallMargin">
+                <HBox class="sapUiTinyMarginTop" justifyContent="SpaceBetween" width="100%" alignItems="End">
+                  <VBox items="{alp>/charts/ordersTrend}" width="15%" alignItems="Center">
+                    <ProgressIndicator
+                      percentValue="{alp>percentage}"
+                      showValue="false"
+                      state="Information"
+                      height="150px"
+                      displayOnly="true"
+                      class="sapUiTinyMarginEnd"/>
+                    <Text text="{alp>month}" class="sapUiTinyMarginTop"/>
+                  </VBox>
+                </HBox>
+              </VBox>
+            </Panel>
+          </layout:content>
+        </layout:Grid>
+        
+        <!-- Data Table -->
+        <Toolbar class="sapUiTinyMarginTop">
+          <Title text="{i18n>salesOrders}" level="H2"/>
+          <ToolbarSpacer/>
+          <Button icon="sap-icon://excel-attachment" text="{i18n>export}" press="onExport"/>
+          <Button icon="sap-icon://action-settings" press="onTableSettings"/>
+        </Toolbar>
+        
+        <Table
+          id="ordersTable"
+          items="{
+            path: 'alp>/orders',
+            sorter: {
+              path: 'orderDate',
+              descending: true
+            }
+          }"
+          mode="MultiSelect"
+          growing="true"
+          growingThreshold="20"
+          class="sapUiSmallMarginTop">
+          
+          <headerToolbar>
+            <OverflowToolbar>
+              <Title text="{i18n>items}" level="H3"/>
+              <ToolbarSpacer/>
+              <SearchField
+                width="20%"
+                placeholder="{i18n>search}"
+                search="onSearch"/>
+            </OverflowToolbar>
+          </headerToolbar>
+          
+          <columns>
+            <Column width="12em">
+              <Text text="{i18n>orderNumber}"/>
+            </Column>
+            <Column hAlign="Begin">
+              <Text text="{i18n>customer}"/>
+            </Column>
+            <Column hAlign="Begin">
+              <Text text="{i18n>region}"/>
+            </Column>
+            <Column hAlign="End">
+              <Text text="{i18n>orderValue}"/>
+            </Column>
+            <Column hAlign="Center" width="10em">
+              <Text text="{i18n>status}"/>
+            </Column>
+            <Column hAlign="Begin">
+              <Text text="{i18n>orderDate}"/>
+            </Column>
+            <Column hAlign="Center" width="8em">
+              <Text text="{i18n>actions}"/>
+            </Column>
+          </columns>
+          
+          <items>
+            <ColumnListItem type="Navigation" press="onOrderPress">
+              <cells>
+                <ObjectIdentifier
+                  title="{alp>orderNumber}"
+                  text="{alp>product}"/>
+                <Text text="{alp>customer}"/>
+                <Text text="{alp>region}"/>
+                <ObjectNumber
+                  number="{alp>orderValue}"
+                  unit="{alp>currency}"
+                  emphasized="false"/>
+                <ObjectStatus
+                  text="{alp>status}"
+                  state="{
+                    path: 'alp>status',
+                    formatter: '.formatStatusState'
+                  }"/>
+                <Text text="{alp>orderDate}"/>
+                <HBox>
+                  <Button
+                    icon="sap-icon://edit"
+                    type="Transparent"
+                    press="onEditOrder"/>
+                  <Button
+                    icon="sap-icon://delete"
+                    type="Transparent"
+                    press="onDeleteOrder"/>
+                </HBox>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+        
+      </VBox>
+    </content>
+  </Page>
+  
+</mvc:View>

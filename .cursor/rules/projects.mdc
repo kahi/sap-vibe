@@ -1,0 +1,38 @@
+---
+alwaysApply: true
+---
+
+# Projects Folder Structure
+
+## Prototype Organization Pattern
+
+* All new prototypes should be created as subfolders within `/webapp/projects` (must be inside webapp directory for HTTP server to serve them)
+* Each prototype subfolder should be self-contained with its own structure
+* **IMPORTANT**: Prototype folder names must use camelCase (e.g., `exampleProject`, `listReportPrototype`) to match SAPUI5 namespace conventions. The namespace `projects.{folderName}.{ViewName}` maps directly to the folder path `projects/{folderName}/`, so folder names must match the namespace segments exactly.
+* When creating a new prototype:
+  1. Create a new subfolder in `/webapp/projects` with a descriptive name
+  2. Include necessary files (views, controllers, models) within the prototype folder
+  3. Update routing in `manifest.json` if the prototype needs to be accessible via navigation
+  4. Consider creating a README.md in the prototype folder documenting its purpose and usage
+
+## Example Structure
+
+```
+/webapp/projects
+  /exampleProject/
+    - ExampleProject.view.xml
+    - ExampleProject.controller.js
+    - README.md (optional)
+  /listReportPrototype/
+    - ListReportPrototype.view.xml
+    - ListReportPrototype.controller.js
+    - README.md (optional)
+```
+
+## Integration with Main App
+
+* Prototypes can be integrated into the main app routing by:
+  - Adding routes in `manifest.json` pointing to prototype views
+  - Using the pattern: `projects.{prototypeFolder}.{ViewName}`
+* Prototypes should follow SAPUI5 best practices and use existing SAPUI5 components
+* Each prototype should be independent and not break the main application structure
