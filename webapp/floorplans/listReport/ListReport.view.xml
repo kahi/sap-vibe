@@ -10,10 +10,18 @@
   displayBlock="true"
   height="100%">
   
-  <FlexBox direction="Column" height="100%" fitContainer="true">
+  <core:HTML content='&lt;style&gt;
+    .sapFDynamicPageContent {
+      max-height: calc(100vh - 200px) !important;
+      overflow-y: auto !important;
+    }
+  &lt;/style&gt;' />
+  
+  <FlexBox direction="Column" class="sapUiNoContentPadding">
     <f:ShellBar
       title="{i18n>listReportTitle}"
       secondTitle="{i18n>listReportDescription}"
+      homeIcon="https://sdk.openui5.org/resources/sap/ui/documentation/sdk/images/logo_sap.png"
       homeIconPressed="onNavBack"
       showCopilot="true"
       showSearch="true"
@@ -30,35 +38,47 @@
       </f:profile>
     </f:ShellBar>
     
-    <f:DynamicPage id="dynamicPage">
+    <f:DynamicPage id="dynamicPage" class="sapUiContentPadding" style="flex: 1 1 auto; min-height: 0;" headerExpanded="true">
       <f:header>
         <f:DynamicPageHeader pinnable="true">
           <mdc:FilterBar
             id="filterBar"
-            delegate='\{"name": "sap/ui/demo/template/floorplans/listReport/delegate/JSONFilterBarDelegate", "payload": \{\}\}'
+            delegate='{"name": "sap/ui/demo/template/floorplans/listReport/delegate/JSONFilterBarDelegate", "payload": {}}'
             p13nMode="Item,Value"
             liveMode="false"
             showGoButton="true"
+            expandable="true"
+            expanded="true"
             search="onFilterSearch">
             <mdc:filterItems>
               <!-- Name - String -->
               <mdc:FilterField
-                label="{i18n>name}"
+                label="Name"
                 propertyKey="name"
                 dataType="sap.ui.model.type.String"
                 conditions="{$filters>/conditions/name}"
                 maxConditions="1"
-                delegate='\{"name": "sap/ui/mdc/field/FieldBaseDelegate"\}'>
+                delegate='{"name": "sap/ui/mdc/field/FieldBaseDelegate"}'>
               </mdc:FilterField>
               
               <!-- Description - String -->
               <mdc:FilterField
-                label="{i18n>description}"
+                label="Description"
                 propertyKey="description"
                 dataType="sap.ui.model.type.String"
                 conditions="{$filters>/conditions/description}"
                 maxConditions="1"
-                delegate='\{"name": "sap/ui/mdc/field/FieldBaseDelegate"\}'>
+                delegate='{"name": "sap/ui/mdc/field/FieldBaseDelegate"}'>
+              </mdc:FilterField>
+              
+              <!-- Category - String -->
+              <mdc:FilterField
+                label="Category"
+                propertyKey="category"
+                dataType="sap.ui.model.type.String"
+                conditions="{$filters>/conditions/category}"
+                maxConditions="1"
+                delegate='{"name": "sap/ui/mdc/field/FieldBaseDelegate"}'>
               </mdc:FilterField>
             </mdc:filterItems>
           </mdc:FilterBar>
@@ -66,13 +86,82 @@
       </f:header>
       
       <f:content>
-        <VBox class="sapUiSmallMargin">
-          <Text text="Content area - Scroll down to see the pin button in the header." class="sapUiMediumMargin"/>
-          <!-- Add enough content to enable scrolling -->
-          <VBox height="2000px" class="sapUiMediumMarginTop">
-            <Text text="This tall content area enables scrolling. When you scroll, the pin button will appear in the DynamicPageHeader title area." class="sapUiMediumMargin"/>
-          </VBox>
-        </VBox>
+        <Table
+          id="table"
+          mode="MultiSelect"
+          items="{/ProductCollection}"
+          ariaLabelledBy="title"
+          sort="onSort"
+          fixedLayout="false"
+          class="sapUiNoContentPadding">
+          <headerToolbar>
+            <m:OverflowToolbar style="Clear">
+              <m:Title id="title" text="Products"/>
+              <m:ToolbarSpacer/>
+              <m:Button
+                icon="sap-icon://sorting-ranking"
+                tooltip="Sort ascending across Categories and Name"
+                press="sortCategoriesAndName"/>
+              <m:Button
+                icon="sap-icon://decline"
+                tooltip="Clear all sortings"
+                press="clearAllSortings"/>
+            </m:OverflowToolbar>
+          </headerToolbar>
+          <columns>
+            <Column width="9rem">
+              <m:Text text="Image" />
+            </Column>
+            <Column
+              id="name"
+              width="11rem"
+              sortProperty="Name">
+              <m:Text text="Product Name" />
+            </Column>
+            <Column
+              id="categories"
+              width="11rem"
+              sortProperty="Category">
+              <m:Text text="Category" />
+            </Column>
+            <Column
+              id="quantity"
+              width="6rem"
+              hAlign="End"
+              sortProperty="Quantity">
+              <m:Text text="Quantity" />
+            </Column>
+            <Column
+              id="price"
+              width="8rem"
+              hAlign="End"
+              sortProperty="Price">
+              <m:Text text="Price" />
+            </Column>
+            <Column
+              id="deliverydate"
+              width="9rem"
+              sortProperty="DeliveryDateStr">
+              <m:Text text="Delivery Date" />
+            </Column>
+          </columns>
+          <items>
+            <ColumnListItem type="Active">
+              <cells>
+                <m:Avatar 
+                  src="{ProductPicUrl}" 
+                  displaySize="S"
+                  displayShape="Square"
+                  press="onImagePress"/>
+                <Text text="{Name}" wrapping="false" />
+                <Text text="{Category}" wrapping="false" />
+                <Text text="{Quantity}" />
+                <Text text="{parts: [{path: 'Price'}, {path: 'Currency'}], formatter: '.formatPrice'}" wrapping="false" />
+                <Text text="{DeliveryDateStr}" wrapping="false" />
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
       </f:content>
     </f:DynamicPage>
   </FlexBox>

@@ -5,8 +5,9 @@ sap.ui.define([
   "sap/m/MessageBox",
   "sap/ui/model/Filter",
   "sap/ui/model/FilterOperator",
+  "sap/ui/model/Sorter",
   "sap/ui/model/type/Date"
-], function (Controller, JSONModel, MessageToast, MessageBox, Filter, FilterOperator, DateType) {
+], function (Controller, JSONModel, MessageToast, MessageBox, Filter, FilterOperator, Sorter, DateType) {
   "use strict";
 
   return Controller.extend("sap.ui.demo.template.floorplans.listReport.ListReport", {
@@ -15,13 +16,17 @@ sap.ui.define([
       // Load list report data
       const oData = this._getListReportData();
       const oModel = new JSONModel(oData);
+      this.getView().setModel(oModel);
+      
+      // Also set listReport model for backward compatibility
       this.getView().setModel(oModel, "listReport");
       
       // Initialize filter conditions model for MDC FilterBar
       const oFilterModel = new JSONModel({
         conditions: {
           name: [],
-          description: []
+          description: [],
+          category: []
         }
       });
       this.getView().setModel(oFilterModel, "$filters");
@@ -47,6 +52,53 @@ sap.ui.define([
      */
     _getListReportData: function () {
       return {
+        ProductCollection: [
+          {
+            Name: "MacBook Air 13\" (M3)",
+            Category: "Laptops",
+            ProductPicUrl: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba13-m3-spacegray-select-202310?wid=400&hei=400&fmt=jpeg&qlt=90&.v=1697230830209",
+            Quantity: 25,
+            DeliveryDateStr: "15/12/2024",
+            Price: 1099,
+            Currency: "USD"
+          },
+          {
+            Name: "MacBook Air 15\" (M3)",
+            Category: "Laptops",
+            ProductPicUrl: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba15-m3-spacegray-select-202310?wid=400&hei=400&fmt=jpeg&qlt=90&.v=1697230831093",
+            Quantity: 18,
+            DeliveryDateStr: "20/12/2024",
+            Price: 1299,
+            Currency: "USD"
+          },
+          {
+            Name: "MacBook Pro 14\" (M3 Pro)",
+            Category: "Laptops",
+            ProductPicUrl: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-spacegray-select-202310?wid=400&hei=400&fmt=jpeg&qlt=90&.v=1697230830209",
+            Quantity: 12,
+            DeliveryDateStr: "10/12/2024",
+            Price: 1999,
+            Currency: "USD"
+          },
+          {
+            Name: "MacBook Pro 16\" (M3 Pro)",
+            Category: "Laptops",
+            ProductPicUrl: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-spacegray-select-202310?wid=400&hei=400&fmt=jpeg&qlt=90&.v=1697230830209",
+            Quantity: 8,
+            DeliveryDateStr: "18/12/2024",
+            Price: 2499,
+            Currency: "USD"
+          },
+          {
+            Name: "MacBook Pro 14\" (M3 Max)",
+            Category: "Laptops",
+            ProductPicUrl: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-spacegray-select-202310?wid=400&hei=400&fmt=jpeg&qlt=90&.v=1697230830209",
+            Quantity: 5,
+            DeliveryDateStr: "25/12/2024",
+            Price: 3199,
+            Currency: "USD"
+          }
+        ],
         forms: [
           {
             name: "IntegrationTest",
@@ -99,6 +151,12 @@ sap.ui.define([
      */
     onFilterSearch: function (oEvent) {
       const oFilterBar = oEvent.getSource();
+      const oTable = this.byId("table");
+      const oBinding = oTable.getBinding("items");
+      
+      if (!oBinding) {
+        return;
+      }
       
       // Get filter conditions from FilterBar
       const mConditions = oFilterBar.getConditions();
@@ -106,7 +164,52 @@ sap.ui.define([
       // Log conditions for debugging
       console.log("Filter conditions:", mConditions);
       
-      MessageToast.show("Filters applied - " + JSON.stringify(mConditions));
+      // Build filters array
+      const aFilters = [];
+      
+      // Process Name filter
+      if (mConditions.name && mConditions.name.length > 0) {
+        const oNameCondition = mConditions.name[0];
+        if (oNameCondition && oNameCondition.values && oNameCondition.values.length > 0) {
+          const sNameValue = oNameCondition.values[0];
+          if (sNameValue) {
+            aFilters.push(new Filter("Name", FilterOperator.Contains, sNameValue));
+          }
+        }
+      }
+      
+      // Process Description filter
+      if (mConditions.description && mConditions.description.length > 0) {
+        const oDescriptionCondition = mConditions.description[0];
+        if (oDescriptionCondition && oDescriptionCondition.values && oDescriptionCondition.values.length > 0) {
+          const sDescriptionValue = oDescriptionCondition.values[0];
+          if (sDescriptionValue) {
+            aFilters.push(new Filter("Description", FilterOperator.Contains, sDescriptionValue));
+          }
+        }
+      }
+      
+      // Process Category filter
+      if (mConditions.category && mConditions.category.length > 0) {
+        const oCategoryCondition = mConditions.category[0];
+        if (oCategoryCondition && oCategoryCondition.values && oCategoryCondition.values.length > 0) {
+          const sCategoryValue = oCategoryCondition.values[0];
+          if (sCategoryValue) {
+            aFilters.push(new Filter("Category", FilterOperator.Contains, sCategoryValue));
+          }
+        }
+      }
+      
+      // Apply filters to table binding
+      oBinding.filter(aFilters);
+      
+      // Show message with filter count
+      const iFilterCount = aFilters.length;
+      if (iFilterCount > 0) {
+        MessageToast.show(iFilterCount + " filter(s) applied");
+      } else {
+        MessageToast.show("All filters cleared");
+      }
     },
     
     /**
@@ -190,6 +293,141 @@ sap.ui.define([
       const oContext = oItem.getBindingContext("listReport");
       const sFormName = oContext.getProperty("name");
       MessageToast.show("Navigate to form details: " + sFormName);
+    },
+    
+    /**
+     * Sort by delivery date
+     */
+    sortDeliveryDate: function (oEvent) {
+      const oTable = this.byId("table");
+      const oBinding = oTable.getBinding("items");
+      if (oBinding) {
+        const oSorter = new Sorter("DeliveryDateStr", false);
+        oBinding.sort([oSorter]);
+      }
+    },
+    
+    /**
+     * Sort ascending across Categories and Name
+     */
+    sortCategoriesAndName: function () {
+      const oTable = this.byId("table");
+      const oBinding = oTable.getBinding("items");
+      if (oBinding) {
+        const aSorters = [
+          new Sorter("Category", false),
+          new Sorter("Name", false)
+        ];
+        oBinding.sort(aSorters);
+        MessageToast.show("Sorted by Category and Name");
+      }
+    },
+    
+    /**
+     * Sort Categories in addition to current sorting
+     */
+    sortCategories: function () {
+      const oTable = this.byId("table");
+      const oBinding = oTable.getBinding("items");
+      if (oBinding) {
+        const aSorters = oBinding.aSorters || [];
+        
+        // Check if Category sorter already exists
+        const bHasCategorySorter = aSorters.some(function(oSorter) {
+          return oSorter.sPath === "Category";
+        });
+        
+        if (!bHasCategorySorter) {
+          aSorters.push(new Sorter("Category", false));
+          oBinding.sort(aSorters);
+          MessageToast.show("Added Category sorting");
+        } else {
+          MessageToast.show("Category sorting already applied");
+        }
+      }
+    },
+    
+    /**
+     * Clear all sortings
+     */
+    clearAllSortings: function () {
+      const oTable = this.byId("table");
+      const oBinding = oTable.getBinding("items");
+      if (oBinding) {
+        oBinding.sort([]);
+        // Clear sort indicators on all columns
+        oTable.getColumns().forEach(function(oColumn) {
+          oColumn.setSorted(false);
+          oColumn.setSortOrder("None");
+        });
+        MessageToast.show("All sortings cleared");
+      }
+    },
+    
+    /**
+     * Handle column header sort event
+     */
+    onSort: function (oEvent) {
+      const oColumn = oEvent.getParameter("column");
+      const sSortProperty = oColumn.getSortProperty();
+      const sCurrentSortOrder = oColumn.getSortOrder();
+      
+      const oTable = this.byId("table");
+      const oBinding = oTable.getBinding("items");
+      
+      if (oBinding && sSortProperty) {
+        // Determine new sort order: None -> Ascending -> Descending -> None
+        let sNewSortOrder;
+        let bDescending = false;
+        
+        if (sCurrentSortOrder === "None" || sCurrentSortOrder === "Descending") {
+          sNewSortOrder = "Ascending";
+          bDescending = false;
+        } else {
+          sNewSortOrder = "Descending";
+          bDescending = true;
+        }
+        
+        // Clear sort indicators on all columns except the clicked one
+        oTable.getColumns().forEach(function(oCol) {
+          if (oCol !== oColumn) {
+            oCol.setSorted(false);
+            oCol.setSortOrder("None");
+          } else {
+            oCol.setSorted(true);
+            oCol.setSortOrder(sNewSortOrder);
+          }
+        });
+        
+        // Apply sorting
+        const oSorter = new Sorter(sSortProperty, bDescending);
+        oBinding.sort([oSorter]);
+      }
+    },
+    
+    /**
+     * Format price with currency
+     */
+    formatPrice: function (fPrice, sCurrency) {
+      if (!fPrice) {
+        return "";
+      }
+      const sFormattedPrice = fPrice.toLocaleString("en-US", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      });
+      return sCurrency ? sCurrency + " " + sFormattedPrice : sFormattedPrice;
+    },
+    
+    /**
+     * Handle image press - open full image in new window
+     */
+    onImagePress: function (oEvent) {
+      const oAvatar = oEvent.getSource();
+      const sImageUrl = oAvatar.getSrc();
+      if (sImageUrl) {
+        window.open(sImageUrl, "_blank");
+      }
     }
   });
 });

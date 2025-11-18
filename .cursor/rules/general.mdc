@@ -6,11 +6,14 @@ alwaysApply: true
 
 * Use only existing components from SAPUI5. If there seems to be strong need for a new component, ask user to confirm before proceeding.
 * Ask if something is ambiguous.
-* Look into SAPUI5 api reference: https://ui5.sap.com/#/api 
+* Look into SAPUI5 api reference for best practices: https://ui5.sap.com/#/api 
 * Look for correct usage of components also in Fiori: https://www.sap.com/design-system/fiori-design-web/v1-139/ui-elements/
+
+# Make small steps
+
+* Break down your work into tiny steps and check that the step was implemented correctly. Avoid complex solution. 
 
 # Floorplans = page types
 
 * All new pages must follow one of defined floorplans.
-* Floorplan is a term used in Fiory to define a page type. 
-* List report floorplan consists of Shell bar, Filter bar and a content area with responsive table. It is prepared in `floorplans/listReport` (more tbc, also see https://github.com/SAP-docs/sapui5/blob/main/docs/06_SAP_Fiori_Elements/using-sap-fiori-elements-floorplans-797c323.md)
+* Floorplans are available in folder /floorplans - feel free to copy files into a project if need be.
