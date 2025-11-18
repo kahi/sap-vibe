@@ -1,107 +1,31 @@
-# SAPUI5 Floorplans
+# SAPUI5 Bootstrap
 
-A clean, modern SAPUI5 application showcasing SAP Fiori floorplan patterns with proper MVC architecture.
+A starter template to help you begin prototyping with SAPUI5 and Cursor.
 
-## Project Structure
+## Quick Start
 
-```
-webapp/
-├── floorplans/           # Floorplan implementations
-│   └── objectPage/       # Object Page floorplan
-│       ├── ObjectPage.view.xml
-│       └── ObjectPage.controller.js
-├── view/
-│   └── App.view.xml      # Main application shell with navigation
-├── controller/
-│   └── App.controller.js # Main app controller
-├── i18n/                 # Internationalization
-│   └── i18n.properties
-├── model/
-│   └── models.js         # Data models
-├── Component.js          # Application component
-├── manifest.json         # Application descriptor
-└── index.html           # Entry point
-```
-
-## Features
-
-### ✅ Clean Architecture
-- **XML Views** - Declarative UI structure (no HTML files)
-- **Separate Controllers** - Logic separated from presentation
-- **Proper MVC** - Following SAPUI5 best practices
-- **Component-based** - Proper initialization via Component.js
-- **Routing** - Manifest-based routing configuration
-
-### ✅ Object Page Floorplan
-Based on SAP Fiori design guidelines:
-- Dynamic header with expanded/snapped states
-- Header facets with key information
-- Multiple sections with subsections
-- Responsive design
-- Action buttons in header
-
-## Running the Application
-
-1. **Prerequisites**
-   - Web server (e.g., `npx http-server`)
-   - Modern web browser
-
-2. **Start the application**
+1. **Install Cursor** - [Download Cursor](https://cursor.sh/)
+2. **Your first prompt: clone the repository**
    ```bash
-   npx http-server -p 8080
+   git clone <repository-url>
+   cd SAPUI5_Bootstrap
    ```
-
-3. **Access the application**
+   (Git might need to be installed first)
+3. **Install dependencies**
+   ```bash
+   npm install
    ```
-   http://localhost:8080/webapp/
+4. **Start the development server**
+   ```bash
+   npm start
    ```
+5. Open `http://localhost:8080/webapp/` in your browser.
 
-## Available Routes
+## What's Included
 
-- `/` - Home page with floorplan navigation
-- `/floorplans/objectPage` - Object Page example (Employee Profile)
+- Pre-configured SAPUI5 floorplans (List Report, Object Page, Analytical List Page)
+- Project structure for prototyping in `/webapp/projects/`
+- Clean MVC architecture following SAPUI5 best practices
+- Ready-to-use routing and navigation
 
-## Floorplans
-
-### Object Page
-**URL:** `/floorplans/objectPage`
-
-An employee profile page demonstrating:
-- **Dynamic Header** - Shows employee name and title
-- **Header Content** - Key employee information (ID, department, email, etc.)
-- **Sections:**
-  - Personal Information (Basic Info & Contact)
-  - Employment Details (Position info)
-  - Performance (Reviews table)
-  - Documents (Attachments list)
-
-**Based on:** [SAPUI5 Object Page Layout](https://ui5.sap.com/#/entity/sap.uxap.ObjectPageLayout)
-
-## Adding New Floorplans
-
-1. Create directory under `webapp/floorplans/[floorplanName]/`
-2. Add View: `[FloorplanName].view.xml`
-3. Add Controller: `[FloorplanName].controller.js`
-4. Update `manifest.json` with route and target
-5. Add navigation item in `App.view.xml`
-6. Add i18n texts in `i18n.properties`
-
-## Technologies
-
-- **SAPUI5** (OpenUI5 SDK)
-- **sap.m** - Mobile library
-- **sap.uxap** - Object Page layout
-- **sap.ui.layout** - Layout controls
-- **Theme:** SAP Horizon
-
-## Best Practices Implemented
-
-✅ XML views instead of HTML  
-✅ Separate controller files  
-✅ Component-based initialization  
-✅ Manifest-based routing  
-✅ i18n support  
-✅ Responsive design  
-✅ SAP Fiori floorplan patterns  
-✅ Clean project structure  
-
+Perfect for rapid prototyping and experimentation with SAPUI5 components in Cursor.

@@ -60,7 +60,10 @@ sap.ui.define([
             Quantity: 25,
             DeliveryDateStr: "15/12/2024",
             Price: 1099,
-            Currency: "USD"
+            Currency: "USD",
+            OrdersLastMonth: 42,
+            LastOrderOn: "05/12/2024",
+            LastOrderBy: "John Smith"
           },
           {
             Name: "MacBook Air 15\" (M3)",
@@ -69,7 +72,10 @@ sap.ui.define([
             Quantity: 18,
             DeliveryDateStr: "20/12/2024",
             Price: 1299,
-            Currency: "USD"
+            Currency: "USD",
+            OrdersLastMonth: 28,
+            LastOrderOn: "10/12/2024",
+            LastOrderBy: "Sarah Johnson"
           },
           {
             Name: "MacBook Pro 14\" (M3 Pro)",
@@ -78,7 +84,10 @@ sap.ui.define([
             Quantity: 12,
             DeliveryDateStr: "10/12/2024",
             Price: 1999,
-            Currency: "USD"
+            Currency: "USD",
+            OrdersLastMonth: 15,
+            LastOrderOn: "08/12/2024",
+            LastOrderBy: "Michael Brown"
           },
           {
             Name: "MacBook Pro 16\" (M3 Pro)",
@@ -87,7 +96,10 @@ sap.ui.define([
             Quantity: 8,
             DeliveryDateStr: "18/12/2024",
             Price: 2499,
-            Currency: "USD"
+            Currency: "USD",
+            OrdersLastMonth: 9,
+            LastOrderOn: "12/12/2024",
+            LastOrderBy: "Emily Davis"
           },
           {
             Name: "MacBook Pro 14\" (M3 Max)",
@@ -96,7 +108,10 @@ sap.ui.define([
             Quantity: 5,
             DeliveryDateStr: "25/12/2024",
             Price: 3199,
-            Currency: "USD"
+            Currency: "USD",
+            OrdersLastMonth: 6,
+            LastOrderOn: "15/12/2024",
+            LastOrderBy: "David Wilson"
           }
         ],
         forms: [

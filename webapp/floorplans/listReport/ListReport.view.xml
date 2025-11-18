@@ -144,6 +144,25 @@
               sortProperty="DeliveryDateStr">
               <m:Text text="Delivery Date" />
             </Column>
+            <Column
+              id="ordersLastMonth"
+              width="10rem"
+              hAlign="End"
+              sortProperty="OrdersLastMonth">
+              <m:Text text="Orders last month" />
+            </Column>
+            <Column
+              id="lastOrderOn"
+              width="10rem"
+              sortProperty="LastOrderOn">
+              <m:Text text="Last order on" />
+            </Column>
+            <Column
+              id="lastOrderBy"
+              width="11rem"
+              sortProperty="LastOrderBy">
+              <m:Text text="Last order by" />
+            </Column>
           </columns>
           <items>
             <ColumnListItem type="Active">
@@ -158,6 +177,9 @@
                 <Text text="{Quantity}" />
                 <Text text="{parts: [{path: 'Price'}, {path: 'Currency'}], formatter: '.formatPrice'}" wrapping="false" />
                 <Text text="{DeliveryDateStr}" wrapping="false" />
+                <Text text="{OrdersLastMonth}" wrapping="false" />
+                <Text text="{LastOrderOn}" wrapping="false" />
+                <Text text="{LastOrderBy}" wrapping="false" />
               </cells>
             </ColumnListItem>
           </items>
