@@ -7,8 +7,8 @@ A starter template to help you begin prototyping with SAPUI5 and Cursor.
 1. **Install Cursor** - [Download Cursor](https://cursor.sh/)
 2. **Your first prompt: clone the repository**
    ```bash
-   git clone <repository-url>
-   cd SAPUI5_Bootstrap
+   git clone https://github.com/kahi/sap-vibe.git
+   cd sap-vibe
    ```
    (Git might need to be installed first)
 3. **Install dependencies**
